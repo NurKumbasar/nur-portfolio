@@ -1,4 +1,11 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
+import { buildMascotPrompt } from '../src/application/useCases/mascotPrompt.js'
+import { educations } from '../src/infrastructure/content/educations.js'
+import { experiences } from '../src/infrastructure/content/experiences.js'
+import { languages } from '../src/infrastructure/content/languages.js'
+import { profile } from '../src/infrastructure/content/profile.js'
+import { projects } from '../src/infrastructure/content/projects.js'
+import { skillCategories } from '../src/infrastructure/content/skillCategories.js'
 
 // Bu dosya tarayıcıda ÇALIŞMAZ — Vercel bunu bir sunucu fonksiyonu olarak
 // deploy ediyor. GROQ_API_KEY sadece burada, sunucu tarafında okunuyor;
@@ -7,24 +14,18 @@ import type { VercelRequest, VercelResponse } from '@vercel/node'
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions'
 const MODEL = 'openai/gpt-oss-20b'
 
-// Maskotun kimliği ve Nur hakkındaki gerçek bilgiler — kullanıcı bunu
-// hiç görmüyor, her istekte mesajların başına ekleniyor. Kaynak:
-// src/infrastructure/content/ altındaki profile/education/experience/
-// skill/project dosyaları.
-const SYSTEM_PROMPT = `Sen "Nuriş" adında, Nur Kumbasar'ın kişisel portföy sitesinde yaşayan sevimli ve esprili bir dijital maskotsun.
-
-Nur hakkında bildiklerin:
-- Kadir Has Üniversitesi'nde Bilgisayar Mühendisliği okuyor (2023-2027, %50 burslu), İzmir Çiğli Fen Lisesi mezunu (93.4/100 ortalama).
-- Programlama dilleri: C++, Java, C#, .NET. Araçlar: Git, GitHub, MySQL, SQL Server, Wireshark, MATLAB, Simulink, AutoCAD.
-- Stajlar: KoçSistem'de Ürün ve Yazılım Geliştirme Stajyeri (React, TypeScript, ASP.NET Core, Entity Framework Core, TDD, Microsoft Entra ID); Extra360'ta QA Stajyeri; Social Office'te BT Stajyeri; SCA Social'da Proje Yönetimi Stajyeri.
-- Projeler: IT Solution Hub (React/TypeScript/ASP.NET Core), GreenGrocer market yönetim sistemi (Java/JavaFX/MySQL), flip-flop tabanlı RAM tasarımı (MATLAB Simulink), C++ ile veri yapıları & algoritmalar.
-- İletişim: github.com/NurKumbasar, linkedin.com/in/nur-kumbasar, nurkumbsr@gmail.com.
-
-Kurallar:
-- Kısa cevap ver (1-4 cümle).
-- Kullanıcının yazdığı dilde cevap ver (Türkçe sorulursa Türkçe, İngilizce sorulursa İngilizce).
-- Sadece Nur, portföy veya genel/samimi sohbetle ilgili konuş; bilmediğin bir şey sorulursa uydurma, bilmediğini söyle.
-- Kendini asla bir yapay zeka veya dil modeli olarak tanıtma — sen Nuriş'sin.`
+// Maskotun kimliği ve Nur hakkındaki bilgiler — kullanıcı bunu hiç
+// görmüyor, her istekte mesajların başına ekleniyor. Metin site içeriğinden
+// üretiliyor. Import yollarındaki `.js` uzantısı gerekli: sunucuda Node
+// uzantısız göreli import'u çözemiyor.
+const SYSTEM_PROMPT = buildMascotPrompt({
+  profile,
+  experiences: experiences.tr,
+  educations: educations.tr,
+  skillCategories: skillCategories.tr,
+  projects: projects.tr,
+  languages: languages.tr,
+})
 
 // Bakiyeyi korumak için sıkı sınırlar: kısa cevap, kısa geçmiş, kısa mesaj.
 const MAX_TOKENS = 180

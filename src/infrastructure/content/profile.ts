@@ -1,4 +1,4 @@
-import type { Profile } from '../../domain/entities/Profile'
+import type { Profile } from '../../domain/entities/Profile.js'
 
 export const profile: Profile = {
   name: 'Nur Kumbasar',

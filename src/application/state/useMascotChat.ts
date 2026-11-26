@@ -31,5 +31,10 @@ export function useMascotChat(service: ChatService, texts: { greeting: string; e
     }
   }
 
-  return { messages, isLoading, sendMessage }
+  /** Sohbet servisine gitmeden verilen cevabı da geçmişe yazar. */
+  function addExchange(question: string, answer: string) {
+    setMessages((prev) => [...prev, { role: 'user', content: question }, { role: 'assistant', content: answer }])
+  }
+
+  return { messages, isLoading, sendMessage, addExchange }
 }

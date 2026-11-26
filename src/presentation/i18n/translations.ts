@@ -6,17 +6,9 @@ import type { Locale } from '../../domain/entities/Locale'
 // kullanıyoruz — `locale` değişkeninin DEĞERİNE göre ('tr' ya da 'en')
 // hangi alana erişileceği ÇALIŞMA ZAMANINDA belirleniyor.
 export const translations = {
-  heroStatus: { tr: 'Yeni fırsatlara açığım', en: 'Open to new opportunities' },
-  heroTagline: {
-    tr: 'Merak ve azimle kod yazan bir bilgisayar mühendisliği öğrencisiyim — fikirden yayına kadar sürece değer katmayı hedefliyorum.',
-    en: 'A computer engineering student who codes with curiosity and discipline — aiming to add real value from idea to launch.',
-  },
-  heroContactCta: { tr: 'İletişime Geç', en: 'Get in Touch' },
-  heroProjectsCta: { tr: 'Projelerimi Gör', en: 'See My Projects' },
-  servicesTitle: { tr: 'Hizmetler', en: 'Services' },
-  servicesSubtitle: {
-    tr: 'Stajımın yanı sıra, freelance olarak da aşağıdaki alanlarda proje üstleniyorum.',
-    en: 'Beyond my internship, I take on freelance projects in the following areas.',
+  introSummary: {
+    tr: "KoçSistem'de ürün ve yazılım geliştirme alanında yarı zamanlı çalışan bir bilgisayar mühendisliği öğrencisiyim. Web uygulamaları, yazılım testi ve proje yönetimi alanlarında deneyimim var.",
+    en: 'I am a computer engineering student working part-time in product and software development at KoçSistem, with experience in web applications, software testing and project management.',
   },
   journeyTitle: { tr: 'Yolculuğum', en: 'My Journey' },
   journeyCurrentBadge: { tr: 'Şu an', en: 'Current' },
@@ -32,24 +24,74 @@ export const translations = {
   formEmail: { tr: 'E-posta', en: 'Email' },
   formTopic: { tr: 'Konu', en: 'Subject' },
   formMessage: { tr: 'Mesaj', en: 'Message' },
-  formSubmit: { tr: 'Gönder', en: 'Send' },
+  formSubmit: { tr: 'Mesajı gönder', en: 'Send message' },
   formSending: { tr: 'Gönderiliyor...', en: 'Sending...' },
-  formSuccess: { tr: 'Mesajın gönderildi, teşekkürler!', en: 'Your message has been sent, thank you!' },
-  formError: { tr: 'Bir şeyler ters gitti, tekrar dener misin?', en: 'Something went wrong, please try again.' },
-  languageToggleLabel: { tr: 'EN', en: 'TR' },
-  mascotChatTitle: { tr: 'Nuriş ile Sohbet', en: 'Chat with Nuriş' },
-  mascotChatGreeting: {
-    tr: 'Merhaba! Ben Nuriş, Nur\'un dijital maskotuyum. Bir şey sorabilirsin.',
-    en: "Hi! I'm Nuriş, Nur's digital mascot. Feel free to ask me something.",
+  formSuccess: {
+    tr: 'Mesajınız gönderildi, teşekkürler.',
+    en: 'Your message has been sent. Thank you.',
   },
-  mascotChatPlaceholder: { tr: 'Bir şey sor...', en: 'Ask something...' },
-  mascotChatSend: { tr: 'Gönder', en: 'Send' },
-  mascotChatSuggestion1: { tr: 'Deneyimlerin neler?', en: "What's your experience?" },
-  mascotChatSuggestion2: { tr: 'Hangi projelerde çalıştın?', en: 'What projects have you worked on?' },
-  mascotChatSuggestion3: { tr: 'Hangi teknolojileri biliyorsun?', en: 'What technologies do you know?' },
+  formError: {
+    tr: 'Mesaj gönderilemedi. Lütfen tekrar deneyin.',
+    en: 'Your message could not be sent. Please try again.',
+  },
+  languageToggleLabel: { tr: 'EN', en: 'TR' },
+  appsLabel: { tr: 'Uygulamalar', en: 'Apps' },
+  contactHeading: {
+    tr: 'İletişime geçin',
+    en: 'Get in touch',
+  },
+  contactIntro: {
+    tr: 'İş fırsatları, iş birliği veya CV talebi için mesaj gönderebilirsiniz.',
+    en: 'Send a message about opportunities, collaboration or to request my résumé.',
+  },
+  contactEmail: { tr: 'E-posta gönder', en: 'Send an email' },
+  linkConfirmTitle: {
+    tr: 'Emin misiniz?',
+    en: 'Are you sure?',
+  },
+  linkConfirmSite: { tr: 'Yeni sekmede açılacak.', en: 'It will open in a new tab.' },
+  linkConfirmMail: { tr: 'E-posta uygulaman açılacak.', en: 'Your email app will open.' },
+  linkConfirmYes: { tr: 'Evet, aç', en: 'Yes, open' },
+  linkConfirmNo: { tr: 'Vazgeç', en: 'Cancel' },
+  cvRequest: { tr: 'CV talep et', en: 'Request résumé' },
+  cvRequestSubject: { tr: 'CV talebi', en: 'Résumé request' },
+  guideText: {
+    tr: 'Ben Libra, portfolyo asistanıyım. Size nasıl yardımcı olabilirim?',
+    en: "I'm Libra, the portfolio assistant. How can I help you?",
+  },
+  guidePet: {
+    tr: 'Libra',
+    en: 'Libra',
+  },
+  guideOpened: { tr: 'sağda açıldı.', en: 'is now open on the right.' },
+  guideInputLabel: {
+    tr: "Libra'ya sorun",
+    en: 'Ask Libra',
+  },
+  guideSuggestion1: {
+    tr: 'Projeleri göster',
+    en: 'Show projects',
+  },
+  guideSuggestion2: {
+    tr: 'Güncel görevi nedir?',
+    en: 'What is the current role?',
+  },
+  guideSuggestion3: {
+    tr: 'İletişim bilgileri',
+    en: 'Contact details',
+  },
+  mascotChatGreeting: {
+    tr: 'Merhaba, ben Libra. Nur hakkında sorularınızı yanıtlayabilirim.',
+    en: "Hello, I'm Libra. I can answer your questions about Nur.",
+  },
+  mascotChatPlaceholder: {
+    tr: 'Nur hakkında bir soru sorun',
+    en: 'Ask a question about Nur',
+  },
+  mascotChatSend: { tr: 'Sor', en: 'Ask' },
   mascotChatError: {
-    tr: 'Şu an cevap veremiyorum, biraz sonra tekrar dener misin?',
-    en: "I can't reply right now — could you try again in a bit?",
+    tr: 'Şu anda yanıt veremiyorum. Lütfen biraz sonra tekrar deneyin.',
+    en: "I can't reply right now. Please try again shortly.",
   },
 }
 

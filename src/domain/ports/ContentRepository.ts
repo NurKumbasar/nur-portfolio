@@ -4,7 +4,6 @@ import type { Language } from '../entities/Language'
 import type { Locale } from '../entities/Locale'
 import type { Profile } from '../entities/Profile'
 import type { Project } from '../entities/Project'
-import type { Service } from '../entities/Service'
 import type { SkillCategory } from '../entities/SkillCategory'
 
 /**
@@ -18,6 +17,5 @@ export interface ContentRepository {
   getEducations(locale: Locale): Education[]
   getSkillCategories(locale: Locale): SkillCategory[]
   getProjects(locale: Locale): Project[]
-  getServices(locale: Locale): Service[]
   getLanguages(locale: Locale): Language[]
 }

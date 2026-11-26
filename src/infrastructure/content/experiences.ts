@@ -1,13 +1,32 @@
-import type { Experience } from '../../domain/entities/Experience'
-import type { Locale } from '../../domain/entities/Locale'
+import type { Experience } from '../../domain/entities/Experience.js'
+import type { Locale } from '../../domain/entities/Locale.js'
 
 // Gerçek deneyim verisi — güncel CV'den taşındı, dile göre `experiences[locale]`.
 export const experiences: Record<Locale, Experience[]> = {
   tr: [
     {
-      role: 'Ürün ve Yazılım Geliştirme Stajyeri',
+      role: 'Ürün ve Yazılım Geliştirme · Yarı Zamanlı',
       company: 'KoçSistem: Dijital ve Teknoloji Çözümleri',
-      period: 'Tem 2026 — Eyl 2026',
+      period: 'Kas 2026 – Devam ediyor',
+      location: 'İstanbul, Türkiye',
+      highlights: [
+        'Stajımın ardından Ürün ve Yazılım Geliştirme departmanına yeniden katıldım ve yeni bir projede görevlendirildim.',
+      ],
+    },
+    {
+      role: 'Proje Yönetim Ofisi · Yönetici Adayı',
+      company: 'Bupa Acıbadem Sigorta',
+      period: 'Eyl 2026 – Eki 2026',
+      location: 'İstanbul, Türkiye',
+      highlights: [
+        'Proje Yönetim Ofisi’ne yönetici adayı olarak katıldım ve temel proje yönetimi süreçlerini tanıdım.',
+        'Şirket içi uygulama projelerinin planlanması ve takibinde kullanılan Jira’yı uygulamalı olarak deneyimledim.',
+      ],
+    },
+    {
+      role: 'Ürün ve Yazılım Geliştirme · Stajyer',
+      company: 'KoçSistem: Dijital ve Teknoloji Çözümleri',
+      period: 'Tem 2026 – Eyl 2026',
       location: 'İstanbul, Türkiye',
       highlights: [
         'React, TypeScript ve ASP.NET Core (C#) kullanarak, çalışanların şirket içi BT çözümlerini keşfetmesini, talep etmesini ve yönetmesini sağlayan tam kapsamlı (full-stack) bir web uygulaması geliştirdim.',
@@ -17,9 +36,9 @@ export const experiences: Record<Locale, Experience[]> = {
       ],
     },
     {
-      role: 'QA Stajyeri',
+      role: 'Kalite Güvencesi · Stajyer',
       company: 'Extra360 Technology Solutions',
-      period: 'Şub 2026 — Haz 2026',
+      period: 'Şub 2026 – Haz 2026',
       location: 'İstanbul, Türkiye',
       highlights: [
         'Web ve mobil uygulamalar için manuel test senaryoları yürüttüm, yapılandırılmış hata raporlarıyla yazılım kusurlarını tespit edip belgeledim.',
@@ -28,9 +47,9 @@ export const experiences: Record<Locale, Experience[]> = {
       ],
     },
     {
-      role: 'Bilgi Teknolojileri Stajyeri',
+      role: 'Bilgi Teknolojileri · Stajyer',
       company: 'Social Office',
-      period: 'Haz 2025 — Tem 2025',
+      period: 'Haz 2025 – Tem 2025',
       location: 'İstanbul, Türkiye',
       highlights: [
         'Yazılım geliştirme becerilerimi güçlendirmek için temel Python uygulamaları geliştirdim ve teknik görevlerde destek verdim.',
@@ -38,9 +57,9 @@ export const experiences: Record<Locale, Experience[]> = {
       ],
     },
     {
-      role: 'Proje Yönetimi Stajyeri',
+      role: 'Proje Yönetimi · Stajyer',
       company: 'SCA Social',
-      period: 'Haz 2025 — Tem 2025',
+      period: 'Haz 2025 – Tem 2025',
       location: 'İstanbul, Türkiye',
       highlights: [
         'Birden fazla iş ve teknoloji projesinde proje planlama, dokümantasyon ve koordinasyon faaliyetlerinde yer aldım.',
@@ -51,7 +70,26 @@ export const experiences: Record<Locale, Experience[]> = {
   ],
   en: [
     {
-      role: 'Product & Software Development Intern',
+      role: 'Product & Software Development · Part-time',
+      company: 'KoçSistem: Digital & Technology Solutions',
+      period: 'Nov 2026 – Present',
+      location: 'Istanbul, Turkey',
+      highlights: [
+        'Rejoined the Product & Software Development department after the internship and was assigned to a new project.',
+      ],
+    },
+    {
+      role: 'Project Management Office · Management Trainee',
+      company: 'Bupa Acıbadem Sigorta',
+      period: 'Sep 2026 – Oct 2026',
+      location: 'Istanbul, Turkey',
+      highlights: [
+        'Joined the Project Management Office as a management trainee and was introduced to core project management processes.',
+        'Gained hands-on exposure to Jira, used to plan and track internal application projects.',
+      ],
+    },
+    {
+      role: 'Product & Software Development · Intern',
       company: 'KoçSistem: Digital & Technology Solutions',
       period: 'Jul 2026 – Sep 2026',
       location: 'Istanbul, Turkey',
@@ -63,7 +101,7 @@ export const experiences: Record<Locale, Experience[]> = {
       ],
     },
     {
-      role: 'QA Intern',
+      role: 'Quality Assurance · Intern',
       company: 'Extra360 Technology Solutions',
       period: 'Feb 2026 – Jun 2026',
       location: 'Istanbul, Turkey',
@@ -74,7 +112,7 @@ export const experiences: Record<Locale, Experience[]> = {
       ],
     },
     {
-      role: 'IT Intern',
+      role: 'Information Technology · Intern',
       company: 'Social Office',
       period: 'Jun 2025 – Jul 2025',
       location: 'Istanbul, Turkey',
@@ -84,7 +122,7 @@ export const experiences: Record<Locale, Experience[]> = {
       ],
     },
     {
-      role: 'Project Management Intern',
+      role: 'Project Management · Intern',
       company: 'SCA Social',
       period: 'Jun 2025 – Jul 2025',
       location: 'Istanbul, Turkey',

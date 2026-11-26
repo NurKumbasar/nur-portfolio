@@ -105,10 +105,10 @@ describe('api/chat', () => {
   })
 
   it('başarılı cevabı döner', async () => {
-    fetchMock.mockResolvedValue(groqOk('Merhaba, ben Nuriş!'))
+    fetchMock.mockResolvedValue(groqOk('Merhaba, ben Libra!'))
     const res = await call(makeReq())
     expect(res.statusCode).toBe(200)
-    expect(res.body).toEqual({ reply: 'Merhaba, ben Nuriş!' })
+    expect(res.body).toEqual({ reply: 'Merhaba, ben Libra!' })
   })
 
   it("Groq hata dönerse, ağ hatası olursa ya da boş cevap gelirse 502 döner", async () => {

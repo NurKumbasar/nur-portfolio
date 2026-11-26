@@ -1,6 +1,6 @@
 # Presentation Katmanı
 
-Burası kullanıcının gördüğü her şey: React bileşenleri, sayfa düzenleri,
+Burası kullanıcının gördüğü her şey: React bileşenleri,
 görsel stiller. "Nur hakkında bilgi *nasıl görünür*" sorusunun cevabı burada.
 
 ## Bağımlılık Kuralı
@@ -20,6 +20,6 @@ Presentation bunların hangi somut sınıf olduğunu hiç bilmez.
 ## Alt klasörler
 
 - `components/` — Bölümler ve yeniden kullanılabilir küçük parçalar:
-  `Hero`, `ProjectsSection`, `ProjectCard`, `Navbar`, `Mascot` gibi.
+  `Desktop`, `ProjectsSection`, `ProjectCard`, `Computer` gibi.
 - `i18n/` — Arayüz metinlerinin TR/EN karşılıkları (`translate()`).
 - `styles/` — Tasarım token'ları (renk, boşluk, tipografi) ve global stiller.

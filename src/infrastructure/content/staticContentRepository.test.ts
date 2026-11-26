@@ -12,7 +12,6 @@ describe('staticContentRepository', () => {
     eğitimler: (l: Locale) => repo.getEducations(l),
     yetenek_kategorileri: (l: Locale) => repo.getSkillCategories(l),
     projeler: (l: Locale) => repo.getProjects(l),
-    hizmetler: (l: Locale) => repo.getServices(l),
     diller: (l: Locale) => repo.getLanguages(l),
   }
 
@@ -27,7 +26,6 @@ describe('staticContentRepository', () => {
     for (const l of locales) {
       const unique = (values: string[]) => expect(new Set(values).size).toBe(values.length)
       unique(repo.getProjects(l).map((p) => p.title))
-      unique(repo.getServices(l).map((s) => s.title))
       unique(repo.getSkillCategories(l).map((c) => c.title))
       unique(repo.getLanguages(l).map((x) => x.name))
       unique(repo.getExperiences(l).map((e) => e.company + e.period))

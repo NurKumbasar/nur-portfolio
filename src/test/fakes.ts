@@ -16,7 +16,6 @@ export const fakeContent: ContentRepository = {
   getEducations: () => [{ degree: 'Lisans', institution: 'Üniversite', period: '2023 — 2027', location: 'İstanbul' }],
   getSkillCategories: () => [{ title: 'Diller', skills: ['C++'] }],
   getProjects: () => [{ title: 'Proje', tags: ['React'], description: 'Açıklama', note: 'Okul projesi' }],
-  getServices: () => [{ title: 'Hizmet', description: 'Açıklama', tags: ['React'] }],
   getLanguages: () => [{ name: 'Türkçe', level: 'Ana Dil' }],
 }
 

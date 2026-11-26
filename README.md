@@ -7,20 +7,15 @@
   <a href="https://www.linkedin.com/in/nur-kumbasar">LinkedIn</a>
 </p>
 
-<p align="center">
-  <img src="public/og-banner.png" alt="Portfolyo önizlemesi" width="700" />
-</p>
-
 ---
 
 ## Özellikler
 
-- **Terminal temalı arayüz:** Hero bölümünde karakter karakter "yazılan" terminal, cam efektli kartlar, fareye duyarlı parçacık arka planı ve aurora animasyonu.
-- **Açık / koyu tema:** Sistem tercihini izler, navbar'dan elle değiştirilebilir ve hatırlanır.
+- **İki bölmeli düzen:** Solda tanıtım ve sohbet, sağda Yolculuğum (eğitim ve diller dahil), Projeler, Yetenekler ve İletişim sekmeleri.
+- **Açık / koyu tema:** Sistem tercihini izler, üst çubuktan elle değiştirilebilir ve hatırlanır.
 - **Türkçe / İngilizce:** Tek tıkla dil değişimi; seçim hatırlanır, `<html lang>` güncellenir.
-- **Nuriş maskotu:** Sayfada sürüklenebilen bir maskot. Tıklayınca Nur hakkındaki sorulara cevap veren, LLM destekli bir sohbet paneli açar.
-- **Bölümler:** Hizmetler, Yolculuk (deneyim + eğitim), Yetenekler, Projeler, Diller, İletişim formu.
-- **Erişilebilirlik:** `prefers-reduced-motion` desteği, ekran okuyucu için düz metin karşılıkları, `aria-live` form bildirimleri.
+- **Mini bilgisayar Libra:** Sohbet asistanı. Yüzü imleci izler; "projeleri göster" gibi istekte sekmeyi açar, diğer soruları LLM ile cevaplar.
+- **Erişilebilirlik:** `prefers-reduced-motion` desteği, klavyeyle gezinme, `aria-live` form bildirimleri.
 
 ## Teknolojiler
 
@@ -64,9 +59,7 @@ Her katmanın kendi `README.md` dosyası var.
 ├── src/                     # Site kodu (yukarıdaki katmanlar)
 │   ├── test/                # Mimari testi, API testi, test için sahte bağımlılıklar
 │   └── learn/               # Öğrenme alıştırmaları (site koduna dahil değil)
-├── public/                  # Statik dosyalar (CV, favicon, paylaşım görseli)
-├── docs/                    # Tasarım notları (mimari kararlar için sorular)
-└── tools/generate_cv.py     # CV PDF'ini üretip public/ altına yazan yardımcı betik (reportlab gerekir)
+└── public/                  # Statik dosyalar (favicon, paylaşım görseli)
 ```
 
 ## Çalıştırma

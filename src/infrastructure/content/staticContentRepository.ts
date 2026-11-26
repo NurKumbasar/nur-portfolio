@@ -4,7 +4,6 @@ import { experiences } from './experiences'
 import { languages } from './languages'
 import { profile } from './profile'
 import { projects } from './projects'
-import { services } from './services'
 import { skillCategories } from './skillCategories'
 
 /**
@@ -18,6 +17,5 @@ export const staticContentRepository: ContentRepository = {
   getEducations: (locale) => educations[locale],
   getSkillCategories: (locale) => skillCategories[locale],
   getProjects: (locale) => projects[locale],
-  getServices: (locale) => services[locale],
   getLanguages: (locale) => languages[locale],
 }

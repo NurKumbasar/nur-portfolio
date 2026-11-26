@@ -1,46 +1,39 @@
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { buildMascotPrompt } from '../application/useCases/mascotPrompt'
 import { staticContentRepository as content } from '../infrastructure/content/staticContentRepository'
 
-// Maskotun (Nuriş) Nur hakkındaki bilgisi `api/chat.ts` içindeki bir metinde
-// duruyor; sitenin içeriğiyle aynı dosyadan gelmiyor (sunucu fonksiyonu
-// `src/`'yi import etmiyor). İçerik güncellenip o metin unutulursa maskot
-// eski bilgiyi söylemeye devam eder — bu test o kaymayı yakalıyor.
-// Dosyayı import etmek yerine METİN olarak okuyoruz: fonksiyonun kendisine
-// dokunmuyoruz.
-const source = readFileSync(resolve(__dirname, '../../api/chat.ts'), 'utf8')
-const prompt = source.slice(source.indexOf('const SYSTEM_PROMPT'), source.indexOf('// Bakiyeyi korumak'))
-const norm = (s: string) => s.toLowerCase()
-const has = (fact: string) => norm(prompt).includes(norm(fact))
+// Maskotun (Libra) bilgisi site içeriğinden üretiliyor. Bu testler, içeriğe
+// eklenen bir kaydın talimat metnine de girdiğini ve metnin Groq'un ücretsiz
+// plan sınırlarını zorlayacak kadar büyümediğini denetliyor.
+const knowledge = {
+  profile: content.getProfile(),
+  experiences: content.getExperiences('tr'),
+  educations: content.getEducations('tr'),
+  skillCategories: content.getSkillCategories('tr'),
+  projects: content.getProjects('tr'),
+  languages: content.getLanguages('tr'),
+}
+const prompt = buildMascotPrompt(knowledge)
 
-// "KoçSistem: Digital & Technology Solutions" -> "KoçSistem"
-const shortCompany = (company: string) => company.split(':')[0].replace(/ Technology Solutions$/, '').trim()
-
-describe('maskot bilgi metni ↔ site içeriği', () => {
-  it('bulunduğu metni buluyor (test boş geçmesin)', () => {
-    expect(prompt.length).toBeGreaterThan(200)
+describe('maskot bilgi metni', () => {
+  it('her deneyim, okul, yetenek, proje ve dil metinde geçiyor', () => {
+    const facts = [
+      ...knowledge.experiences.flatMap((e) => [e.company, e.role, e.period]),
+      ...knowledge.educations.map((e) => e.institution),
+      ...knowledge.skillCategories.flatMap((c) => c.skills),
+      ...knowledge.projects.map((p) => p.title),
+      ...knowledge.languages.map((l) => l.name),
+    ]
+    expect(facts.filter((fact) => !prompt.includes(fact))).toEqual([])
   })
 
-  it('içerikteki her şirket maskotun metninde geçiyor', () => {
-    const missing = content
-      .getExperiences('tr')
-      .map((e) => shortCompany(e.company))
-      .filter((name) => !has(name))
-    expect(missing, `api/chat.ts SYSTEM_PROMPT'a eklenmeli: ${missing.join(', ')}`).toEqual([])
+  it('iletişim bilgileri metinde geçiyor', () => {
+    expect(prompt).toContain(knowledge.profile.email)
+    expect(prompt).toContain('github.com/NurKumbasar')
+    expect(prompt).toContain('linkedin.com/in/nur-kumbasar')
   })
 
-  it('içerikteki her eğitim kurumu maskotun metninde geçiyor', () => {
-    const missing = content
-      .getEducations('tr')
-      .map((e) => e.institution.replace(/ Üniversitesi$/, '').replace(/ Lisesi$/, ''))
-      .filter((name) => !has(name))
-    expect(missing, `api/chat.ts SYSTEM_PROMPT'a eklenmeli: ${missing.join(', ')}`).toEqual([])
-  })
-
-  it('iletişim bilgileri (e-posta, GitHub, LinkedIn) güncel', () => {
-    const { email, githubUrl, linkedinUrl } = content.getProfile()
-    const strip = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '')
-    expect([email, strip(githubUrl), strip(linkedinUrl)].filter((f) => !has(f))).toEqual([])
+  it('metin kısa kalıyor', () => {
+    expect(prompt.length).toBeLessThan(4000)
   })
 })

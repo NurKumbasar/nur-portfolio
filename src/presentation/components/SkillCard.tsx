@@ -1,22 +1,20 @@
 import type { SkillCategory } from '../../domain/entities/SkillCategory'
+import { AppIcon, type AppIconName } from './AppIcons'
 
-// ProjectCard.tsx'teki `tags` listesini gösterme kısmıyla BİREBİR aynı
-// desen — oraya bakıp karşılaştırabilirsin.
-//
-// TODO: Aşağıdaki component'i tamamla.
-// - <h3> içinde props.category.title göster
-// - skills listesindeki her yetenek için bir <span> üret (.map() ile,
-//   key olarak yeteneğin kendisini kullan)
-//
-export function SkillCard(props: { category: SkillCategory }) {
-   return (
-     <div className="glass-card">
-       <h3>{props.category.title}</h3>
-       <div>
-         {props.category.skills.map((skill) => (
-           <span key={skill} className="tag">{skill}</span>
-         ))}
-       </div>
-     </div>
-   )
- }
+export function SkillCard(props: { category: SkillCategory; icon?: AppIconName }) {
+  return (
+    <div className="glass-card">
+      <h3 className="icon-title">
+        {props.icon && <AppIcon name={props.icon} size={18} />}
+        {props.category.title}
+      </h3>
+      <div>
+        {props.category.skills.map((skill) => (
+          <span key={skill} className="tag">
+            {skill}
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}

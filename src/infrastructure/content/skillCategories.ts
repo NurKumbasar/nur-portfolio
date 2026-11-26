@@ -1,34 +1,42 @@
-import type { Locale } from '../../domain/entities/Locale'
-import type { SkillCategory } from '../../domain/entities/SkillCategory'
+import type { Locale } from '../../domain/entities/Locale.js'
+import type { SkillCategory } from '../../domain/entities/SkillCategory.js'
 
 // Gerçek yetenek verisi — güncel CV'den taşındı, dile göre `skillCategories[locale]`.
 export const skillCategories: Record<Locale, SkillCategory[]> = {
   tr: [
     {
       title: 'Programlama Dilleri',
-      skills: ['C++', 'Java', 'C#', '.NET'],
+      skills: ['C++', 'Java', 'C#', 'Python', 'TypeScript'],
     },
     {
-      title: 'Araçlar & Teknolojiler',
-      skills: ['Git', 'GitHub', 'MySQL', 'SQL Server', 'Wireshark', 'MATLAB', 'Simulink', 'AutoCAD'],
+      title: 'Framework ve Kütüphaneler',
+      skills: ['.NET', 'ASP.NET Core', 'Entity Framework Core', 'React', 'JavaFX'],
+    },
+    {
+      title: 'Yazılım ve Araçlar',
+      skills: ['Git', 'GitHub', 'Jira', 'MySQL', 'SQL Server', 'Microsoft Entra ID', 'Wireshark', 'MATLAB', 'Simulink', 'AutoCAD'],
     },
     {
       title: 'Kavramlar',
-      skills: ['Nesne Yönelimli Programlama (OOP)', 'Yazılım Testi ve Kalite Güvencesi'],
+      skills: ['Nesne Yönelimli Programlama (OOP)', 'Test Güdümlü Geliştirme (TDD)', 'Yazılım Testi ve Kalite Güvencesi'],
     },
   ],
   en: [
     {
       title: 'Programming Languages',
-      skills: ['C++', 'Java', 'C#', '.NET'],
+      skills: ['C++', 'Java', 'C#', 'Python', 'TypeScript'],
     },
     {
-      title: 'Tools & Technologies',
-      skills: ['Git', 'GitHub', 'MySQL', 'SQL Server', 'Wireshark', 'MATLAB', 'Simulink', 'AutoCAD'],
+      title: 'Frameworks & Libraries',
+      skills: ['.NET', 'ASP.NET Core', 'Entity Framework Core', 'React', 'JavaFX'],
+    },
+    {
+      title: 'Software & Tools',
+      skills: ['Git', 'GitHub', 'Jira', 'MySQL', 'SQL Server', 'Microsoft Entra ID', 'Wireshark', 'MATLAB', 'Simulink', 'AutoCAD'],
     },
     {
       title: 'Concepts',
-      skills: ['Object-Oriented Programming (OOP)', 'Software Testing & Quality Assurance'],
+      skills: ['Object-Oriented Programming (OOP)', 'Test-Driven Development (TDD)', 'Software Testing & Quality Assurance'],
     },
   ],
 }

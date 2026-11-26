@@ -1,102 +1,84 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap');
 
-/* Tasarım token'ları — "const" mantığının CSS'teki karşılığı.
-   Bir rengi/boşluğu tek yerde tanımlayıp her yerde `var(--isim)` ile
-   kullanıyoruz. Değiştirmek istersen sadece burayı değiştirirsin.
-
-   Tema üç durumlu: kullanıcı navbar'daki anahtarla açık/koyu seçmemişse
-   (ThemeContext bir şey kaydetmemişse `data-theme` hiç yazılmaz) sistem
-   tercihi (`prefers-color-scheme`) geçerli oluyor; seçtiyse o tercih
-   `<html data-theme="...">` üzerinden ikisini de eziyor. :root varsayılan
-   olarak açık temayı tutuyor. */
+/* Tasarım token'ları. Her renk tek satırda iki temayı birlikte tanımlıyor:
+   light-dark(açık, koyu). Hangisinin geçerli olacağını `color-scheme`
+   belirliyor: varsayılan sistem tercihi, kullanıcı düğmeyle seçtiyse
+   `<html data-theme="...">`. Böylece iki tema birbirinden ayrı düşemez. */
 :root {
-  /* Renkler — açık tema (varsayılan) */
-  --color-bg: #fafafa;
-  --color-bg-elevated: #ffffff;
-  --color-text: #0a0a0a;
-  --color-text-muted: #525252;
-  --color-accent: #0a0a0a;
-  --color-accent-soft: rgba(10, 10, 10, 0.06);
-  --color-glass-bg: rgba(255, 255, 255, 0.6);
-  --color-glass-border: rgba(10, 10, 10, 0.08);
-  --blob-color: #0a0a0a;
-  --blob-opacity: 0.06;
+  color-scheme: light dark;
 
-  /* Tek vurgu rengi — toz pembe. Sadece küçük, seçilmiş yerlerde
-     kullanılıyor (bölüm numaraları, buton, timeline noktaları, maskot)
-     — her yeri boyamak yerine "kişilik" için birkaç dokunuş. Her iki
-     temada da aynı kalıyor. */
-  --color-accent-bold: #e2a0ae;
-  --color-accent-bold-soft: rgba(226, 160, 174, 0.18);
+  --desk-bg: light-dark(#d3d9f2, #15172b);
+  --desk-bg-end: light-dark(#e3cfdf, #2a1f35);
+  --color-bg: light-dark(#ffffff, #20233a);
+  --color-glass-bg: light-dark(#f6f4fb, #292d49);
+  --color-glass-border: light-dark(#e4e0f1, #3a3f63);
+  --color-text: light-dark(#1f2340, #e9ebfb);
+  --color-text-muted: light-dark(#565a78, #adb1d1);
+  --color-shadow: light-dark(rgba(31, 35, 64, 0.35), rgba(0, 0, 0, 0.6));
+
+  /* Vurgu rengi (toz pembe) iki temada da aynı. */
+  --color-accent-bold: #d6a3b0;
+  --color-accent-bold-soft: rgba(214, 163, 176, 0.2);
   --color-accent-bold-contrast: #2a1219;
 
-  /* Tipografi — kemalasliyuksek.com'daki gibi tam "terminal" hissi için
-     gövde metni de mono. DM Sans importu, aynı tema geri istenirse diye
-     hâlâ yukarıda duruyor ama artık kullanılmıyor. */
-  --font-heading: 'JetBrains Mono', monospace;
-  --font-body: 'JetBrains Mono', monospace;
+  --font-heading: 'DM Sans', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
 
-  /* Boşluk skalası */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 16px;
-  --space-4: 24px;
-  --space-5: 32px;
-  --space-6: 48px;
-  --space-7: 64px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
 
-  /* Cam efekti (glassmorphism) */
-  --glass-blur: 16px;
-  --radius: 20px;
+  /* İki köşe ölçüsü: --radius paneller ve kartlar, --radius-small
+     butonlar, kutular, etiketler ve balonlar için. */
+  --radius: 14px;
+  --radius-small: 8px;
+
+  /* Beş basamaklı yazı ölçeği; ağırlıklar 400, 600 ve 700. */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  /* Kullanıcı navbar'dan açık temayı manuel seçtiyse (data-theme="light")
-     bu blok atlanıyor — sistem karanlık olsa bile açık kalıyor. */
-  :root:not([data-theme='light']) {
-    --color-bg: #0a0a0a;
-    --color-bg-elevated: #161616;
-    --color-text: #f5f5f5;
-    --color-text-muted: #a3a3a3;
-    --color-accent: #f5f5f5;
-    --color-accent-soft: rgba(245, 245, 245, 0.1);
-    --color-glass-bg: rgba(255, 255, 255, 0.05);
-    --color-glass-border: rgba(255, 255, 255, 0.14);
-    --blob-color: #ffffff;
-    --blob-opacity: 0.16;
-  }
+:root[data-theme='light'] {
+  color-scheme: light;
 }
 
-/* Kullanıcı navbar'dan koyu temayı manuel seçtiyse (data-theme="dark")
-   sistem açık olsa bile koyu kalıyor — yukarıdaki blokla aynı değerler. */
 :root[data-theme='dark'] {
-  --color-bg: #0a0a0a;
-  --color-bg-elevated: #161616;
-  --color-text: #f5f5f5;
-  --color-text-muted: #a3a3a3;
-  --color-accent: #f5f5f5;
-  --color-accent-soft: rgba(245, 245, 245, 0.1);
-  --color-glass-bg: rgba(255, 255, 255, 0.05);
-  --color-glass-border: rgba(255, 255, 255, 0.14);
-  --blob-color: #ffffff;
-  --blob-opacity: 0.16;
+  color-scheme: dark;
 }
 
 * {
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: var(--color-bg);
-  /* İnce bir "mühendislik kağıdı" noktalı ızgarası — aurora blob'larının
-     ulaşmadığı orta bölgelerin dümdüz/boş görünmesini engelliyor. */
-  background-image: radial-gradient(circle at 1px 1px, var(--color-glass-border) 1px, transparent 0);
-  background-size: 28px 28px;
+  background: linear-gradient(160deg, var(--desk-bg), var(--desk-bg-end)) fixed;
   color: var(--color-text);
   font-family: var(--font-body);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+
+h1 {
+  font-size: var(--text-xl);
+}
+
+h2 {
+  font-size: var(--text-xl);
+}
+
+h3 {
+  font-size: var(--text-lg);
 }
 
 h1,
@@ -110,955 +92,42 @@ p {
   margin: 0;
 }
 
-/* Navbar */
-html {
-  scroll-behavior: smooth;
+a {
+  color: inherit;
+  text-decoration-color: var(--color-accent-bold);
+  text-underline-offset: 3px;
 }
 
-.navbar {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  background: var(--color-glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  border-bottom: 1px solid var(--color-glass-border);
-}
-
-.navbar-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-family: var(--font-heading);
-  font-weight: 600;
-  color: var(--color-text);
-  text-decoration: none;
-}
-
-.navbar-logo::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--color-accent-bold);
-  box-shadow: 0 0 8px var(--color-accent-bold);
-}
-
-.navbar-links {
-  display: flex;
-  gap: var(--space-4);
-  flex-wrap: wrap;
-}
-
-.navbar-links a {
-  color: var(--color-text-muted);
-  text-decoration: none;
-  font-family: var(--font-heading);
-  font-size: 0.85rem;
-}
-
-.navbar-links a::before {
-  content: '#';
-  color: var(--color-accent-bold);
-}
-
-.navbar-links a:hover {
-  color: var(--color-text);
-}
-
-.navbar-controls {
-  display: flex;
-  gap: var(--space-2);
-}
-
-.navbar-controls button {
-  padding: var(--space-1) var(--space-2);
-  font-size: 0.85rem;
-}
-
-.section,
-.hero {
-  scroll-margin-top: 80px;
-}
-
-/* Bölümler sayfa yüklenirken değil, kullanıcı o bölüme kaydırdıkça
-   belirsin — Reveal bileşeni IntersectionObserver ile bunu tespit edip
-   "reveal-visible" class'ını ekliyor, animasyonun kendisi burada. */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.reveal-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    transition: none;
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Tarayıcı destekliyorsa (Chrome/Edge 115+, güncel Safari), yukarıdaki
-   JS/IntersectionObserver tabanlı "bir kere belir" efekti yerine, doğrudan
-   kaydırma pozisyonuna bağlı bir "sahne" animasyonu devreye giriyor:
-   bölüm ekrana girerken belirip büyüyor, ekrandan çıkarken tekrar
-   küçülüp soluyor — JS yok, ekstra scroll dinleyicisi yok, GPU'da
-   çalıştığı için IntersectionObserver'dan daha hafif. Desteklemeyen
-   tarayıcılarda yukarıdaki .reveal/.reveal-visible kuralları aynen
-   çalışmaya devam ediyor (kademeli iyileştirme). */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      opacity: 1;
-      transform: none;
-      transition: none;
-      animation: reveal-scene linear both;
-      animation-timeline: view();
-      animation-range: cover 0% cover 100%;
-    }
-
-    @keyframes reveal-scene {
-      0% {
-        opacity: 0;
-        transform: translateY(64px) scale(0.94);
-      }
-      30% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-      70% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-      100% {
-        opacity: 0;
-        transform: translateY(-64px) scale(0.94);
-      }
-    }
-  }
-}
-
-/* Hero (profil) bölümü — masaüstünde iki sütun: solda metin, sağda
-   dönen halkalı avatar. Mobilde tek sütun, avatar üstte (order: -1). */
-.hero {
-  position: relative;
-  padding-block: var(--space-7) var(--space-6);
-}
-
-/* AuroraBackground gibi — sabit (fixed), tüm sayfanın arkasında, hero'ya
-   özel değil. Artık hero'nun kendi kutusuyla sınırlı olmadığı için
-   sayfanın her yerinde (Hizmetler, Projeler, vb.) de görünüyor ve
-   hero'nun içerik yüksekliği değiştiğinde (örn. TerminalIntro yazarken)
-   hiç etkilenmiyor. */
-.particle-field {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-
-/* Maskot artık burada değil — App.tsx'te sabit (fixed) konumlu, tüm
-   sayfada sürüklenebilir. Bu yüzden hero artık iki sütunlu bir grid
-   değil, tek sütunda ortalanmış tek bir metin bloğu. */
-.hero-grid {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-5);
-}
-
-.hero-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: var(--space-3);
-  max-width: 640px;
-}
-
-.hero-status {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-family: var(--font-heading);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  color: var(--color-text-muted);
-  background: var(--color-glass-bg);
-  border: 1px solid var(--color-glass-border);
-  border-radius: 999px;
-  padding: var(--space-1) var(--space-3);
-}
-
-.hero-status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #3ddc72;
-  box-shadow: 0 0 0 0 rgba(61, 220, 114, 0.6);
-  animation: status-pulse 2s ease-out infinite;
-}
-
-@keyframes status-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(61, 220, 114, 0.5);
-  }
-  70% {
-    box-shadow: 0 0 0 6px rgba(61, 220, 114, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(61, 220, 114, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-status-dot {
-    animation: none;
-  }
-}
-
-/* JetBrains Mono sabit genişlikli (monospace) — her karakter, boşluk
-   dahil, aynı genişlikte. Bu boyutta (72px'e kadar) bir tek boşluk bile
-   göze normalden çok geniş görünüyor; word-spacing ile sadece
-   kelimeler arasını sıkılaştırıyoruz, harflerin kendi aralığına
-   dokunmadan. */
-.hero-name {
-  font-size: clamp(3rem, 10vw, 7rem);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-  word-spacing: -0.3em;
-  text-align: center;
-  /* hero-copy'nin dışına çıktı (bkz. Hero.tsx) — artık onun text-align
-     ve max-width'ini miras almıyor, kendi başına ayarlıyor. */
-  /* kemalasliyuksek.com'daki gibi daha büyük ve daha güçlü, katmanlı bir
-     glow — paylaşılan --color-accent-bold-soft (0.18 opaklık) diğer çok
-     yerde (rozet, buton, zaman çizelgesi noktası) kullanıldığı için onu
-     değiştirmiyoruz, sadece burada daha yüksek opaklıklı rgba'lar. */
-  text-shadow:
-    0 0 14px rgba(226, 160, 174, 0.5),
-    0 0 36px rgba(226, 160, 174, 0.32),
-    0 0 72px rgba(226, 160, 174, 0.18);
-
-  /* Sabit renk yerine, üzerinden yavaşça bir parlaklık şeridi geçen bir
-     gradient — metin çoğu zaman normal renginde okunur, aralıklarla
-     vurgu rengi ("aksan") bir ışık gibi kayıp gidiyor. text-shadow
-     glow'u zaten glyph şekline göre çalıştığı için transparent fill ile
-     birlikte de görünür kalıyor. */
-  background-image: linear-gradient(
-    100deg,
-    var(--color-text) 30%,
-    var(--color-accent-bold) 50%,
-    var(--color-text) 70%
-  );
-  background-size: 260% 100%;
-  background-position: 100% 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  animation: hero-name-shine 6s ease-in-out infinite;
-}
-
-@keyframes hero-name-shine {
-  0%,
-  15% {
-    background-position: 100% 0;
-  }
-  85%,
-  100% {
-    background-position: -60% 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-name {
-    animation: none;
-    background-position: 30% 0;
-  }
-}
-
-/* Sadece ekran okuyucular için — görsel olarak gizli ama DOM'da,
-   düzende yer kaplamadan duruyor. TerminalIntro'nun yazma animasyonu
-   dekoratif olduğu için asıl metin buraya taşınıyor. */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* Terminal penceresi — hero'daki rol/tanıtım metnini yazı yazılıyormuş
-   gibi gösteriyor. Üstteki üç nokta, klasik terminal pencere çubuğunu
-   taklit ediyor (işlevsiz, sadece görsel). */
-/* `.terminal.glass-card` (iki class birden) kullanıyoruz ki padding:0,
-   .glass-card'ın kendi padding'ini (dosyada daha sonra tanımlı olduğu
-   için normalde kazanırdı) her zaman ezsin. */
-.terminal.glass-card {
-  width: 100%;
-  max-width: 480px;
-  padding: 0;
-  margin-bottom: 0;
-  overflow: hidden;
-}
-
-.terminal-titlebar {
-  display: flex;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  border-bottom: 1px solid var(--color-glass-border);
-}
-
-.terminal-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-}
-
-.terminal-dot-red {
-  background: #ff5f56;
-}
-
-.terminal-dot-yellow {
-  background: #ffbd2e;
-}
-
-.terminal-dot-green {
-  background: #27c93f;
-}
-
-.terminal-body {
-  position: relative;
-  padding: var(--space-3);
-  font-family: var(--font-heading);
-  font-size: 0.9rem;
-}
-
-/* Hayalet kopya: tam metni görünmez ama akışta tutarak kutunun
-   yüksekliğini belirliyor (bkz. TerminalIntro.tsx). */
-.terminal-body-ghost {
-  visibility: hidden;
-}
-
-/* Yazma animasyonu bu ghost'un üzerine, aynı konuma bindirilmiş şekilde
-   çiziliyor. inset:0'ın referans noktası ebeveynin padding kutusunun iç
-   kenarı olduğu için (spec böyle tanımlıyor) ekstra padding eklemiyoruz
-   — eklersek ghost'un üstüne değil, ondan bir padding daha içeriye
-   biner, ikisi hizasız kalır. */
-.terminal-body-animated {
-  position: absolute;
-  inset: 0;
-}
-
-.terminal-line {
-  line-height: 1.7;
-}
-
-.terminal-line-output {
-  color: var(--color-text-muted);
-}
-
-.terminal-prompt-sign {
-  color: var(--color-accent-bold);
-  margin-right: var(--space-2);
-}
-
-.terminal-cursor {
-  display: inline-block;
-  width: 7px;
-  height: 1em;
-  margin-left: 2px;
-  vertical-align: text-bottom;
-  background: var(--color-accent-bold);
-  animation: terminal-blink 1s step-end infinite;
-}
-
-@keyframes terminal-blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .terminal-cursor {
-    animation: none;
-  }
-}
-
-.hero-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-top: var(--space-2);
-}
-
-/* Sürükleme sarmalayıcısı — artık sayfaya sabitlenmiş (fixed), tek bir
-   hero'ya değil tüm siteye ait. Mascot.tsx pointer olaylarıyla bunun
-   inline style'ındaki transform:translate()'i güncelliyor; bu da
-   dinlenme konumuna (top/right) eklenen bir ofset gibi çalışıyor.
-   Float/blink animasyonu içerideki .mascot üzerinde ayrı çalışıyor;
-   ikisi farklı elemanlarda olduğu için transform'lar çakışmadan üst
-   üste biniyor. */
-.mascot-drag {
-  position: fixed;
-  top: 88px;
-  right: clamp(16px, 6vw, 64px);
-  z-index: 40;
-  display: inline-flex;
-  cursor: grab;
-  touch-action: none;
-}
-
-.mascot-drag-active {
-  cursor: grabbing;
-}
-
-.mascot-drag-active .mascot {
-  animation-play-state: paused;
-}
-
-/* Sohbet paneli — maskota tıklayınca altında açılıyor. .mascot-drag
-   zaten position:fixed olduğu için bu panel ona göre konumlanıyor. */
-.mascot-chat {
-  position: absolute;
-  top: calc(100% + 14px);
-  right: 0;
-  width: min(280px, calc(100vw - 32px));
-  max-height: 340px;
-  display: flex;
-  flex-direction: column;
-  background: var(--color-bg-elevated);
-  border: 1px solid var(--color-glass-border);
-  border-radius: var(--radius);
-  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.6);
-  overflow: hidden;
-  animation: mascot-chat-in 0.2s ease-out;
-}
-
-.mascot-chat-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: var(--space-2) var(--space-3);
-  border-bottom: 1px solid var(--color-glass-border);
-  font-family: var(--font-heading);
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.mascot-chat-header button {
-  background: none;
-  border: none;
-  color: var(--color-text-muted);
-  cursor: pointer;
-  font-size: 1.1rem;
-  line-height: 1;
-  padding: 0;
-}
-
-.mascot-chat-messages {
-  flex: 1;
-  overflow-y: auto;
-  padding: var(--space-3);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  font-size: 0.85rem;
-  min-height: 120px;
-}
-
-.mascot-chat-message {
-  margin: 0;
-  padding: var(--space-1) var(--space-2);
-  border-radius: 10px;
-  max-width: 85%;
-  line-height: 1.4;
-}
-
-.mascot-chat-message-assistant {
-  align-self: flex-start;
-  background: var(--color-glass-bg);
-  color: var(--color-text);
-}
-
-.mascot-chat-message-user {
-  align-self: flex-end;
-  background: var(--color-accent-bold);
-  color: var(--color-accent-bold-contrast);
-}
-
-.mascot-chat-loading {
-  opacity: 0.6;
-}
-
-/* Sohbet daha hiç kullanılmamışken görünen, tek tıkla soru soran öneri
-   butonları — ilk mesaj gönderilince kayboluyorlar (MascotChat.tsx'te
-   messages.length === 1 şartı). */
-.mascot-chat-suggestions {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding: 0 var(--space-3) var(--space-2);
-}
-
-.mascot-chat-suggestions button {
-  text-align: left;
-  background: var(--color-glass-bg);
-  border: 1px solid var(--color-glass-border);
-  border-radius: 999px;
-  padding: var(--space-1) var(--space-2);
-  font-size: 0.78rem;
-  color: var(--color-text-muted);
-  cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
-}
-
-.mascot-chat-suggestions button:hover {
-  border-color: var(--color-accent-bold);
-  color: var(--color-text);
-}
-
-.mascot-chat-form {
-  display: flex;
-  gap: var(--space-1);
-  padding: var(--space-2);
-  border-top: 1px solid var(--color-glass-border);
-}
-
-.mascot-chat-form input {
-  flex: 1;
-  min-width: 0;
-  font-size: 0.85rem;
-  padding: var(--space-1) var(--space-2);
-}
-
-.mascot-chat-form button {
-  padding: var(--space-1) var(--space-2);
-  font-size: 0.8rem;
-}
-
-@keyframes mascot-chat-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* Maskot — Mascot.tsx'teki SVG'yi yüzdürüp (float) arada göz kırpan
-   (blink) küçük bir karaktere çeviriyor. Gövde ve göz grubu ayrı ayrı
-   animasyonlanıyor, ikisi de aynı SVG içinde farklı class'larla. */
-.mascot {
-  width: clamp(56px, 6vw, 84px);
-  aspect-ratio: 1;
-  flex-shrink: 0;
-  animation: mascot-float 4.5s ease-in-out infinite;
-}
-
-.mascot-body {
-  fill: var(--color-accent-bold-soft);
-  stroke: var(--color-accent-bold);
-  stroke-width: 2.5;
-}
-
-.mascot-eyes {
-  transform-origin: 78px 92px;
-  animation: mascot-blink 5s ease-in-out infinite;
-}
-
-.mascot-eye {
-  fill: var(--color-accent-bold-contrast);
-}
-
-.mascot-mouth {
-  fill: none;
-  stroke: var(--color-accent-bold-contrast);
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-
-.mascot-cheek {
-  fill: var(--color-accent-bold);
-  opacity: 0.5;
-}
-
-@keyframes mascot-float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-2deg);
-  }
-  50% {
-    transform: translateY(-14px) rotate(2deg);
-  }
-}
-
-@keyframes mascot-blink {
-  0%,
-  92%,
-  100% {
-    transform: scaleY(1);
-  }
-  96% {
-    transform: scaleY(0.1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mascot,
-  .mascot-eyes,
-  .mascot-chat {
-    animation: none;
-  }
-}
-
-.button-like {
-  display: inline-flex;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-  background: var(--color-accent-bold);
-  color: var(--color-accent-bold-contrast);
-  font-weight: 600;
-  border-radius: 8px;
-  padding: var(--space-2) var(--space-4);
-  text-decoration: none;
-  font-size: 0.95rem;
-  box-shadow: 0 10px 24px -12px var(--color-accent-bold-soft);
-  transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
-}
-
-/* Hover'da soldan sağa geçen ince bir ışık şeridi — buton "cam gibi
-   parlıyor" hissi versin diye. Kendi genişliğinin dışında, çapraz
-   (skew) bir dikdörtgen; normalde sol dışta bekliyor, hover'da sağ
-   dışa doğru kayıyor. */
-.button-like::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  left: -60%;
-  width: 40%;
-  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-  transform: skewX(-20deg);
-  transition: transform 0.55s ease;
-  pointer-events: none;
-}
-
-.button-like:hover::after {
-  transform: skewX(-20deg) translateX(400%);
-}
-
-.button-like:hover {
-  transform: translateY(-2px);
-  opacity: 0.92;
-  box-shadow: 0 16px 32px -10px rgba(226, 160, 174, 0.55);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .button-like::after {
-    transition: none;
-    display: none;
-  }
-}
-
-/* İkinci ("İletişime Geç") CTA — doldurulmuş birincil butonun (Projelerimi
-   Gör) yanında ikincil bir seçenek gibi dursun diye içi boş, sadece
-   kenarlıklı. Şerit efekti sadece dolu (birincil) butonda anlamlı
-   olduğu için burada iptal ediyoruz. */
-.button-like-outline {
-  background: transparent;
-  color: var(--color-text);
-  border: 1px solid var(--color-glass-border);
-  box-shadow: none;
-}
-
-.button-like-outline::after {
-  content: none;
-}
-
-.button-like-outline:hover {
-  border-color: var(--color-accent-bold);
-  background: var(--color-accent-bold-soft);
-  box-shadow: none;
-}
-
-.icon-link {
+button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid var(--color-glass-border);
-  color: var(--color-text);
-  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-}
-
-.icon-link:hover {
-  transform: translateY(-2px);
-  border-color: var(--color-accent-bold);
-  background: var(--color-accent-bold-soft);
-}
-
-/* Sayfa içeriğini ortalayıp maksimum genişlik veren sarmalayıcı — geniş
-   ekranlarda içerik dar dikey bir şerit gibi kalmasın diye 860px'ten
-   1100px'e çıkarıldı; grid'ler (Projeler, Yetenekler...) bu ekstra
-   genişlikle otomatik olarak daha ferah bir sütun düzenine geçiyor. */
-.container {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: var(--space-4);
-}
-
-/* Her bölüm arası dikey boşluk */
-.section {
-  padding-block: var(--space-6);
-}
-
-.section-title {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-3);
-  margin-bottom: var(--space-5);
-  font-size: clamp(1.5rem, 3.5vw, 2rem);
-}
-
-/* Başlığın önünde terminal komut satırı hissi veren bir "$" işareti */
-.section-title::before {
-  content: '$';
-  flex-shrink: 0;
-  font-family: var(--font-heading);
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
   font-weight: 600;
-  color: var(--color-accent-bold);
-}
-
-/* Başlığın hemen altına bir alt metin (subtitle) geldiğinde aradaki
-   boşluğu sıkılaştırıyoruz — :has() ile "yanında subtitle olan title" */
-.section-title:has(+ .section-subtitle) {
-  margin-bottom: var(--space-2);
-}
-
-.section-subtitle {
-  margin-bottom: var(--space-5);
-  max-width: 520px;
-  color: var(--color-text-muted);
-}
-
-/* Yol (road) — Deneyim ve Eğitim'i düz bir çizgi yerine kıvrılan bir
-   patika üzerinde birleştirir. Solda dalgalı bir şerit "yolu" temsil
-   ediyor, duraklar (kartlar) tek sütunda onun sağında sıralanıyor.
-   (İlk denemede yol ortada olup kartlar sağa-sola dağılıyordu; uzun
-   metinli kartlarda bu çok boşluk israf edip dağınık durdu.) */
-.road {
-  position: relative;
-  padding-left: 52px;
-}
-
-/* SVG'yi position:absolute + top/bottom ile tam boyda uzatmak istiyoruz.
-   SVG kendisi "replaced element" olduğu için bunu doğrudan yapınca
-   boyu içeriğe göre değil varsayılan/oranlı bir değere düşüyor — bu yüzden
-   aradaki bu sarmalayıcı <div> boyu gerçekten uzatıyor, SVG de onun
-   %100'ünü dolduruyor. */
-.road-line {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 40px;
-}
-
-.road-line svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.road-path {
-  stroke: var(--color-glass-border);
-}
-
-.road-label {
-  position: relative;
-  margin: 0 0 var(--space-3);
-  color: var(--color-text-muted);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.road-label:not(:first-child) {
-  margin-top: var(--space-6);
-}
-
-.road-item {
-  position: relative;
-  margin-bottom: var(--space-4);
-}
-
-.road-dot {
-  position: absolute;
-  left: -38px;
-  top: 8px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
+  cursor: pointer;
   background: var(--color-accent-bold);
-  box-shadow: 0 0 0 4px var(--color-bg), 0 0 10px var(--color-accent-bold-soft);
-}
-
-/* En üstteki (güncel) deneyimi işaret eden nokta yavaşça yanıp sönüyor —
-   hero'daki "Yeni fırsatlara açığım" noktasıyla aynı fikir, farklı renk. */
-.road-dot-current {
-  animation: road-pulse 2s ease-out infinite;
-}
-
-@keyframes road-pulse {
-  0% {
-    box-shadow: 0 0 0 4px var(--color-bg), 0 0 0 0 rgba(226, 160, 174, 0.6);
-  }
-  70% {
-    box-shadow: 0 0 0 4px var(--color-bg), 0 0 0 8px rgba(226, 160, 174, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 4px var(--color-bg), 0 0 0 0 rgba(226, 160, 174, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .road-dot-current {
-    animation: none;
-  }
-}
-
-.road-card .glass-card {
-  margin-bottom: 0;
-}
-
-/* Güncel deneyim kartı — bento'daki "öne çıkan kart" fikrinin zaman
-   çizelgesindeki karşılığı: büyütmek yerine kenarlığı vurguluyoruz.
-   `.glass-card.glass-card-current` (iki class birden) kullanıyoruz ki
-   .glass-card'ın kendi `border` kısayolu (dosyada daha sonra tanımlı
-   olduğu için normalde kazanırdı) her zaman ezilsin. */
-.glass-card.glass-card-current {
-  border-color: var(--color-accent-bold);
-  box-shadow: 0 0 0 1px var(--color-accent-bold-soft);
-}
-
-.current-badge {
-  display: inline-flex;
-  align-items: center;
-  margin-left: var(--space-2);
-  font-family: var(--font-heading);
-  font-size: 0.7rem;
-  font-weight: 600;
   color: var(--color-accent-bold-contrast);
-  background: var(--color-accent-bold);
-  border-radius: 999px;
-  padding: 2px var(--space-2);
-  vertical-align: middle;
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  padding: var(--space-2) var(--space-4);
+  transition: opacity 0.15s ease, border-color 0.15s ease;
 }
 
-/* İki kolonlu düzen — Yetenekler ve Projeler bölümlerinde kullanılıyor,
-   kartların hepsi tek sütunda alt alta durmasın diye. */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: var(--space-3);
+button:hover:not(:disabled) {
+  opacity: 0.9;
 }
 
-.grid .glass-card {
-  margin-bottom: 0;
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-accent-bold);
+  outline-offset: 2px;
 }
 
-/* Bento düzeni — Hizmetler ve Yetenekler'de kartların hepsi aynı boyutta
-   olmasın diye ilk kart 2 sütun genişliğinde "öne çıkan" kart oluyor,
-   geri kalanlar tek sütunda kalıyor. Projeler'e de aynısını denedik ama
-   proje başlıkları (ör. "GreenGrocer E-Commerce Management System")
-   dar sütunda 3 satıra bölünüp dağınık durdu — bu yüzden Projeler eşit
-   boyutlu karta geri döndü. Mobilde (760px altı) herkes tek sütuna,
-   eşit boyuta dönüyor. */
-#services .grid,
-#skills .grid {
-  grid-template-columns: repeat(4, 1fr);
-  /* Grid satırları varsayılan olarak o satırdaki en uzun karta göre
-     gerilir — geniş kart daha az metin içerince altında boş alan
-     kalıyordu. align-items:start her kartı kendi içeriği kadar
-     yükseklikte tutuyor. */
-  align-items: start;
-}
-
-#services .grid .glass-card:first-child,
-#skills .grid .glass-card:first-child {
-  grid-column: span 2;
-}
-
-@media (max-width: 759px) {
-  #services .grid,
-  #skills .grid {
-    grid-template-columns: 1fr;
-  }
-
-  #services .grid .glass-card:first-child,
-  #skills .grid .glass-card:first-child {
-    grid-column: span 1;
-  }
-}
-
-/* "Cam kart" — glassmorphism'in temel görsel birimi.
-   Bunu her kart/panel bileşeninde tekrar kullanacağız. */
-.glass-card {
-  background: var(--color-glass-bg);
-  border: 1px solid var(--color-glass-border);
-  border-radius: var(--radius);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  padding: var(--space-4);
-  margin-bottom: var(--space-3);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.glass-card:not(form):hover {
-  transform: translateY(-3px);
-  border-color: var(--color-accent-bold);
-  box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.35), 0 0 0 1px var(--color-accent-bold-soft);
-}
-
-.glass-card h3 {
-  color: var(--color-text);
-  margin-bottom: var(--space-2);
-}
-
-.glass-card p {
-  color: var(--color-text-muted);
-  line-height: 1.5;
-}
-
-/* İletişim formu */
-.glass-card form,
-form.glass-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 label {
@@ -1066,17 +135,17 @@ label {
   flex-direction: column;
   gap: var(--space-1);
   color: var(--color-text-muted);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
 }
 
 input,
 textarea {
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: var(--text-base);
   color: var(--color-text);
-  background: var(--color-bg-elevated);
+  background: var(--color-glass-bg);
   border: 1px solid var(--color-glass-border);
-  border-radius: 8px;
+  border-radius: var(--radius-small);
   padding: var(--space-2) var(--space-3);
 }
 
@@ -1086,49 +155,426 @@ textarea:focus {
   outline-offset: 1px;
 }
 
-button {
-  display: inline-flex;
+/* Arka plan: yavaşça süzülen, soluk renk lekeleri. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 25% 30%, rgba(207, 153, 167, 0.22), transparent 30%),
+    radial-gradient(circle at 76% 70%, rgba(146, 160, 232, 0.22), transparent 32%);
+  animation: drift 28s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  to {
+    transform: translate(5%, -3%) rotate(5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
+}
+
+/* Ana denetimlerin yüksekliği ortak. */
+.tabs button,
+.chat-form button,
+.chat-form input,
+.navbar-controls button,
+form.glass-card input,
+form.glass-card button {
+  min-height: 2.5rem;
+}
+
+/* Düzen: solda tanıtım ve sohbet, sağda sekmeli içerik. */
+#root,
+.link-guard {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.desktop {
+  display: grid;
+  grid-template-columns: minmax(20rem, 2fr) minmax(0, 3.4fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--space-3);
+  height: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding: var(--space-3);
+}
+
+.intro,
+.content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--color-bg);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius);
+  box-shadow: 0 24px 48px -32px var(--color-shadow);
+}
+
+.intro {
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.intro-head h1 {
+  font-size: var(--text-xl);
+  line-height: 1.2;
+}
+
+.intro-head p,
+.intro-summary {
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+
+.intro-head p {
+  font-size: var(--text-sm);
+}
+
+.intro-summary {
+  font-size: var(--text-base);
+}
+
+.content {
+  overflow: hidden;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-glass-border);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.tabs button {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.tabs button:hover:not(:disabled) {
+  background: var(--color-accent-bold-soft);
+}
+
+.tabs button[aria-pressed='true'] {
+  background: var(--color-accent-bold);
+  color: var(--color-accent-bold-contrast);
+}
+
+.navbar-controls {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.navbar-controls button {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  font-size: var(--text-sm);
+}
+
+.stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+/* Başlıklar her sekmede aynı yerde: içerik yukarıdan başlar. */
+.panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: auto;
+  padding: var(--space-4);
+  font-size: var(--text-base);
+}
+
+.panel > * {
+  width: 100%;
+  max-width: 65rem;
+  margin-inline: auto;
+}
+
+.section-title,
+.icon-title {
+  display: flex;
   align-items: center;
   gap: var(--space-2);
-  font-family: var(--font-body);
-  font-size: 1rem;
-  cursor: pointer;
+}
+
+.section-title {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-xl);
+}
+
+/* Diller, eğitim sütununun altında iki küçük kart. */
+.languages {
+  margin-top: var(--space-3);
+}
+
+.journey .languages .grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Sohbet: kalan yüksekliği doldurur, mesajlar kendi içinde kayar. */
+.chat {
+  flex: 1;
+  min-height: 12rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-glass-border);
+}
+
+.chat-greeting {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.chat-greeting .chat-message {
+  max-width: none;
+}
+
+.chat-messages {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  overflow-y: auto;
+}
+
+.chat-message {
+  align-self: flex-start;
+  max-width: 88%;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  background: var(--color-glass-bg);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.chat-message-user {
+  align-self: flex-end;
   background: var(--color-accent-bold);
   color: var(--color-accent-bold-contrast);
+}
+
+.chat-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chat-suggestions button {
+  padding: var(--space-1) var(--space-3);
+  border-color: var(--color-glass-border);
+  border-radius: var(--radius-small);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--text-sm);
   font-weight: 600;
+}
+
+.chat-suggestions button:hover:not(:disabled) {
+  border-color: var(--color-accent-bold);
+}
+
+.chat-form {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.chat-form input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Bağlantılar: eşit iki sütun, ikon ve yazı sola hizalı. */
+.profile-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.profile-links a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-small);
+  background: var(--color-glass-bg);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.profile-links a:hover {
+  border-color: var(--color-accent-bold);
+}
+
+.profile-links svg {
+  flex-shrink: 0;
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.panel > .contact {
+  max-width: 40rem;
+}
+
+.contact h2 {
+  font-size: var(--text-xl);
+}
+
+.contact > p {
+  color: var(--color-text-muted);
+}
+
+/* Bağlantıdan önce onay sorusu: tıklanan yerin yanında küçük kutu. */
+.confirm {
+  position: fixed;
+  z-index: 100;
+  width: min(17rem, calc(100vw - 24px));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-accent-bold);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  box-shadow: 0 1rem 2rem -0.75rem var(--color-shadow);
+  text-align: center;
+}
+
+.confirm h2 {
+  font-size: var(--text-base);
+}
+
+.confirm p {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.confirm .confirm-target {
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.confirm-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.confirm-actions button {
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.confirm-actions .confirm-cancel {
+  background: var(--color-glass-bg);
+  border-color: var(--color-glass-border);
+  color: var(--color-text);
+}
+
+/* Kartlar: her sekmede aynı görünüm, eşit iki sütun. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.glass-card {
+  background: var(--color-glass-bg);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+}
+
+.glass-card h3 {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-lg);
+  line-height: 1.3;
+}
+
+.glass-card p {
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.glass-card ul {
+  margin: var(--space-2) 0 0;
+  padding-left: 20px;
+  line-height: 1.5;
+}
+
+form.glass-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  width: 100%;
+  align-content: start;
+  padding: 0;
+  background: none;
   border: none;
-  border-radius: 8px;
-  padding: var(--space-2) var(--space-4);
-  align-self: flex-start;
-  transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
-button:hover:not(:disabled) {
-  transform: translateY(-2px);
-  opacity: 0.9;
+form.glass-card > :nth-child(n + 3) {
+  grid-column: 1 / -1;
 }
 
-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+form.glass-card > button {
+  justify-self: stretch;
 }
 
-/* Etiket görünümü (proje tag'leri, yetenekler) */
 .tag {
   display: inline-block;
-  background: var(--color-accent-soft);
-  color: var(--color-accent);
-  border-radius: 999px;
-  padding: var(--space-1) var(--space-3);
-  font-size: 0.85rem;
   margin: var(--space-1) var(--space-1) 0 0;
-  transition: background-color 0.15s ease, transform 0.15s ease;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-small);
+  background: var(--color-bg);
+  font-size: var(--text-sm);
 }
 
-.tag:hover {
-  background: var(--color-accent-bold);
-  color: var(--color-accent-bold-contrast);
-  transform: translateY(-1px);
+.glass-card .tag + .tag:last-child {
+  margin-right: 0;
+}
+
+.glass-card > div + p {
+  margin-top: var(--space-2);
 }
 
 .project-links {
@@ -1142,48 +588,312 @@ button:disabled {
   align-items: center;
   gap: var(--space-1);
   color: var(--color-text-muted);
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-size: var(--text-sm);
+  font-weight: 600;
   text-decoration: none;
 }
 
-.project-link:hover {
-  color: var(--color-accent-bold);
-}
-
-.project-note {
-  display: inline-flex;
+.glass-card .project-note {
+  display: flex;
   align-items: center;
   gap: var(--space-1);
   margin-top: var(--space-3);
-  color: var(--color-text-muted);
-  font-size: 0.8rem;
-  font-style: italic;
+  font-size: var(--text-sm);
 }
 
-/* Alt bilgi (footer) — sayfayı sonuna kadar okuyanın sosyal linklere
-   ulaşmak için tekrar yukarı çıkmasına gerek kalmasın diye. */
-.site-footer {
-  display: flex;
-  flex-direction: column;
+/* Yolculuk: solda deneyim satırları, sağda eğitim. */
+.journey {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.journey .glass-card {
+  margin-bottom: 6px;
+  padding: var(--space-2) var(--space-3);
+}
+
+.journey h3 {
+  margin-bottom: 2px;
+  font-size: var(--text-base);
+}
+
+.journey p {
+  font-size: var(--text-sm);
+}
+
+.journey summary {
+  position: relative;
+  padding-right: var(--space-5);
+  list-style: none;
+  cursor: pointer;
+}
+
+.journey summary::-webkit-details-marker {
+  display: none;
+}
+
+.journey summary::after {
+  content: '+';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  translate: 0 -50%;
+  font-size: var(--text-xl);
+  color: var(--color-text-muted);
+}
+
+.journey details[open] summary::after {
+  content: '−';
+}
+
+.journey ul {
+  font-size: var(--text-sm);
+}
+
+.journey-label {
+  margin-bottom: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+/* Güncel deneyim kartı vurgulu kenarlıkla ayrılır; iki sınıf birden
+   kullanmak `.glass-card` kurallarını her zaman ezmesini sağlar. */
+.glass-card.glass-card-current {
+  border-color: var(--color-accent-bold);
+  box-shadow: 0 0 0 1px var(--color-accent-bold-soft);
+}
+
+.current-badge {
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-4);
-  border-top: 1px solid var(--color-glass-border);
-}
-
-.footer-social {
-  display: flex;
-  gap: var(--space-2);
-}
-
-.footer-social .icon-link {
-  width: 32px;
-  height: 32px;
-}
-
-.footer-signature {
+  margin-left: var(--space-2);
   font-family: var(--font-heading);
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-accent-bold-contrast);
+  background: var(--color-accent-bold);
+  border-radius: var(--radius-small);
+  padding: 2px var(--space-2);
+  vertical-align: middle;
+}
+
+.pc {
+  flex-shrink: 0;
+  width: 3.25rem;
+  padding: 0;
+  background: none;
+  border: none;
+}
+
+.pc:hover:not(:disabled) {
+  opacity: 1;
+}
+
+.pc svg {
+  width: 100%;
+  overflow: visible;
+}
+
+.pc-case {
+  fill: #cecbf6;
+}
+
+.pc-screen {
+  fill: #26215c;
+}
+
+.pc-neck {
+  fill: #afa9ec;
+}
+
+.pc-face {
+  fill: none;
+  stroke: #f4c0d1;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  transform: translate(var(--look-x, 0), var(--look-y, 0));
+  transition: transform 0.1s ease-out;
+}
+
+.pc-dots circle {
+  fill: #f4c0d1;
+  animation: pc-dot 0.9s ease-in-out infinite;
+}
+
+.pc-dots circle:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.pc-dots circle:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes pc-dot {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.pc-idle svg {
+  animation: pc-breathe 4s ease-in-out infinite;
+}
+
+.pc-happy svg {
+  animation: pc-hop 0.6s ease 2;
+}
+
+@keyframes pc-breathe {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes pc-hop {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc svg,
+  .pc-dots circle {
+    animation: none !important;
+  }
+}
+
+/* Buton kuralı: pembe dolgu yalnızca ana eylem (Sor, Mesajı gönder,
+   Evet) ve seçili sekme. Diğer her buton ve bağlantı butonu aynı
+   çerçeveli görünümde; hepsinin boyu, köşesi ve yazısı ortak. */
+.tabs button,
+.chat-form button,
+.chat-suggestions button,
+.navbar-controls button,
+.confirm-actions button,
+.profile-links a,
+form.glass-card button {
+  min-height: 2.5rem;
+  border-radius: var(--radius-small);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.tabs button[aria-pressed='false'],
+.chat-suggestions button,
+.navbar-controls button,
+.confirm-actions .confirm-cancel,
+.profile-links a {
+  background: var(--color-glass-bg);
+  border: 1px solid var(--color-glass-border);
+  color: var(--color-text);
+}
+
+.tabs button[aria-pressed='false']:hover:not(:disabled),
+.chat-suggestions button:hover:not(:disabled),
+.navbar-controls button:hover:not(:disabled),
+.confirm-actions .confirm-cancel:hover:not(:disabled),
+.profile-links a:hover {
+  border-color: var(--color-accent-bold);
+  background: var(--color-accent-bold-soft);
+  opacity: 1;
+}
+
+/* Sohbet balonu ve etiket buton değildir: tıklanacak gibi görünmez. */
+.chat .chat-message {
+  border-radius: var(--radius);
+  border: none;
+  font-weight: 400;
+}
+
+.chat .chat-message-user {
+  background: var(--color-accent-bold-soft);
+  color: var(--color-text);
+  border-bottom-right-radius: 0;
+}
+
+.chat .chat-message:not(.chat-message-user) {
+  background: var(--color-glass-bg);
+  border-bottom-left-radius: 0;
+}
+
+.glass-card .tag {
+  border: none;
+  background: var(--color-accent-bold-soft);
+}
+
+/* Alçak ekran: boşluklar daralır. */
+@media (min-width: 900px) and (max-height: 800px) {
+  .intro {
+    gap: var(--space-2);
+    padding: var(--space-3);
+  }
+
+  .intro-summary {
+    font-size: var(--text-sm);
+  }
+
+  .panel {
+    padding-block: var(--space-3);
+  }
+
+  .section-title {
+    margin-bottom: var(--space-2);
+  }
+
+  .grid {
+    gap: var(--space-2);
+  }
+
+  .journey .glass-card {
+    margin-bottom: 4px;
+    padding-block: var(--space-1);
+  }
+}
+
+/* Dar ekran: bölmeler alt alta, sayfa kayar. */
+@media (max-width: 899px) {
+  /* iOS, 16px'ten küçük alana dokununca sayfayı yakınlaştırır. */
+  input,
+  textarea {
+    font-size: 1rem;
+  }
+
+  #root,
+  .link-guard {
+    height: auto;
+  }
+
+  .desktop {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    height: auto;
+  }
+
+  .chat {
+    flex: none;
+    height: 18rem;
+  }
+
+  .topbar {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    padding: var(--space-3);
+  }
+
+  .navbar-controls {
+    justify-content: flex-end;
+  }
+
+  .panel {
+    overflow: visible;
+    padding: var(--space-3);
+  }
+
+  .grid,
+  .journey,
+  form.glass-card {
+    grid-template-columns: 1fr;
+  }
 }
